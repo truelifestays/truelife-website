@@ -1,10 +1,11 @@
-"""Builds the TrueLife Stays static website into ./www.
+"""Builds the TrueLife Stays static website into ./docs.
 Edit the PROPERTIES / REVIEWS data below, then run: python3 build.py
 """
 import html, json, os
 from picks import PICKS
 
-SITE = "https://truelifestays.com"
+# Live domain. Change to "https://truelifestays.com" when that domain is switched over (also update docs/CNAME).
+SITE = "https://truelifehomestays.com"
 PHONE1, PHONE2 = "+91 91741 79999", "+91 93470 54979"
 TEL1, TEL2 = "+919174179999", "+919347054979"
 WA = "919174179999"
@@ -109,6 +110,16 @@ def head(title, desc, path, depth):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}/{path}">
+<meta property="og:image" content="{SITE}/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="TrueLife Stays">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{r}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
+<meta name="theme-color" content="#121212">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -123,6 +134,7 @@ def head(title, desc, path, depth):
       <a href="{r}index.html#stays">Stays</a>
       <a href="{r}index.html#amenities">Amenities</a>
       <a href="{r}index.html#reviews">Reviews</a>
+      <a href="{r}index.html#find-us">Find us</a>
       <a href="{r}index.html#contact">Contact</a>
       <a class="btn btn-pink" href="{GROUP_BE}">Book now</a>
     </nav>
@@ -146,7 +158,7 @@ def foot(depth):
       <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
     </ul></div>
   </div>
-  <div class="wrap legal">© 2026 TrueLife Stays. All rights reserved.</div>
+  <div class="wrap legal">© 2026 TrueLife Homestays Private Limited. All rights reserved. · <a href="{r}privacy-policy.html">Privacy Policy</a> · <a href="{r}terms.html">Terms &amp; Conditions</a></div>
 </footer>
 <a class="wa-float" href="https://wa.me/{WA}" aria-label="Chat on WhatsApp">WhatsApp us</a>
 <nav class="mbar" aria-label="Quick actions"><a href="tel:{TEL1}">Call</a><a href="https://wa.me/{WA}">WhatsApp</a><a class="mb-book" href="{GROUP_BE}">Book</a></nav>
@@ -184,6 +196,20 @@ def reviews_block():
     <h2>What guests say</h2>
     <p class="lead">Real reviews from guests at TrueLife Presidential Suites on Airbnb, rated 4.91 from 337 reviews.</p>
     <div class="revs">{items}</div>
+  </div>
+</section>"""
+
+
+def findus_block():
+    def col(city):
+        rows = "".join(f'<li><div><strong>{e(p["name"].replace("TrueLife ", ""))}</strong><span>{e(p["addr"])}</span></div><a class="link" href="{maps(p)}">Directions →</a></li>' for p in PROPERTIES if p["city"] == city)
+        return f'<div><h3>{city}</h3><ul class="flist">{rows}</ul></div>'
+    return f"""<section class="section alt" id="find-us">
+  <div class="wrap">
+    <p class="eyebrow">Find us</p>
+    <h2>Our locations</h2>
+    <p class="lead">Tap Directions to open Google Maps from where you are. Need help finding us? Call {PHONE1}.</p>
+    <div class="fgrid2">{col("Tirupati")}{col("Bengaluru")}</div>
   </div>
 </section>"""
 
@@ -286,6 +312,7 @@ def index():
     <img src="img/avi-2.jpg" alt="TrueLife reception" loading="lazy">
   </div>
 </section>
+{findus_block()}
 {contact_block()}
 """
     out += foot(0)
@@ -348,12 +375,89 @@ document.addEventListener('keydown',function(e){{if(lb.hidden)return;if(e.key===
     return out
 
 
+def legal_page(slug, title, body_md):
+    paras, items = [], []
+    def flush():
+        if items:
+            paras.append("<ul>" + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"); items.clear()
+    for line in body_md.strip().split("\n"):
+        line = line.strip()
+        if not line:
+            flush(); continue
+        if line.startswith("- "):
+            items.append(line[2:]); continue
+        flush()
+        if line.startswith("## "):
+            paras.append(f"<h2 class='h3'>{e(line[3:])}</h2>")
+        else:
+            paras.append(f"<p>{e(line)}</p>")
+    flush()
+    out = head(f"{title} — TrueLife Stays", f"{title} for truelifestays.com", f"{slug}.html", 0)
+    out += f'<main class="section"><div class="wrap legalpage"><p class="crumb"><a href="index.html">← Home</a></p><h1 class="ph">{e(title)}</h1><p class="muted">Last updated: 22 November 2026</p>{"".join(paras)}</div></main>'
+    out += foot(0)
+    return out
+
+
+PRIVACY = f"""
+This website is run by TrueLife Homestays Private Limited ("TrueLife Stays", "we", "us"), which operates serviced apartments and hotel suites in Tirupati and Bengaluru, India. This policy explains what information we collect through this website and how we use it.
+
+## Information we collect
+- Details you send us: your name, phone number, travel dates, number of guests and any message, when you call us, chat with us or send an enquiry on WhatsApp.
+- Chat conversations: if you use the chat window on this site, your messages are handled by Zoho SalesIQ on our behalf.
+- Booking details: bookings are made on our booking engine provided by Stayflexi. The information you enter there (name, contact details, ID and payment details) is collected and processed under Stayflexi's terms and privacy policy, and shared with us so we can host your stay.
+- Basic technical data: like most websites, our hosting and chat providers may record your IP address, browser type and pages visited, and may use cookies, to keep the site and chat working.
+
+## How we use your information
+- To answer your enquiries and confirm bookings.
+- To manage your stay, including check-in, guest registration required by law, and support during your stay.
+- To send you booking updates and, if you agree, occasional offers. You can opt out at any time.
+- To improve our website and service.
+
+We do not sell your personal information.
+
+## Sharing
+We share information only with service providers who help us run our business (such as Stayflexi for bookings, Zoho for customer communication, and WhatsApp), and with government authorities where the law requires it (for example, guest registration).
+
+## How long we keep it
+We keep enquiry and booking records for as long as needed for the purposes above and to meet legal, tax and accounting requirements.
+
+## Your choices
+You can ask us to access, correct or delete the personal information we hold about you, or to stop sending you offers, by writing to {EMAIL}.
+
+## Contact
+TrueLife Homestays Private Limited · Tirupati, Andhra Pradesh, India · {EMAIL} · {PHONE1}
+"""
+
+TERMS = f"""
+These terms apply to your use of this website, run by TrueLife Homestays Private Limited ("TrueLife Stays").
+
+## Bookings
+- Bookings made through the "Book now" and "Check prices & book" buttons are processed on our Stayflexi booking engine. The price, inclusions, payment terms and cancellation policy shown at the time of booking apply to your reservation.
+- Bookings made through other websites (such as Booking.com, MakeMyTrip or Airbnb) follow that website's terms and cancellation policy.
+- Bookings made by phone or WhatsApp are confirmed only when we send you a written confirmation.
+
+## At the property
+- A valid government photo ID is required for every adult guest at check-in, as required by law.
+- Check-in and check-out times are shown on your booking confirmation and may differ between properties.
+- Guests must follow the house rules of each property, which are shared at booking or check-in. We may refuse or end a stay where house rules are broken.
+- Guests are responsible for any damage to the property caused during their stay.
+
+## Website information
+We try to keep the information on this website (photos, facilities and descriptions) accurate and up to date, but facilities can change. The details on your booking confirmation take priority over this website.
+
+## Contact
+For any question about these terms, write to {EMAIL} or call {PHONE1}.
+"""
+
+
 if __name__ == "__main__":
     os.makedirs("docs/stays", exist_ok=True)
     open("docs/index.html", "w").write(index())
     for p in PROPERTIES:
         open(f"docs/stays/{p['slug']}.html", "w").write(prop_page(p))
-    urls = [""] + [f"stays/{p['slug']}.html" for p in PROPERTIES]
+    open("docs/privacy-policy.html", "w").write(legal_page("privacy-policy", "Privacy Policy", PRIVACY))
+    open("docs/terms.html", "w").write(legal_page("terms", "Terms & Conditions", TERMS))
+    urls = [""] + [f"stays/{p['slug']}.html" for p in PROPERTIES] + ["privacy-policy.html", "terms.html"]
     open("docs/sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                        + "".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls) + "</urlset>\n")
     open("docs/robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
