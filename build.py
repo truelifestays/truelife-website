@@ -422,6 +422,7 @@ This website is run by TrueLife Homestays Private Limited ("TrueLife Stays", "we
 - Chat conversations: if you use the chat window on this site, your messages are handled by Zoho SalesIQ on our behalf.
 - Booking details: bookings are made on our booking engine provided by Stayflexi. The information you enter there (name, contact details, ID and payment details) is collected and processed under Stayflexi's terms and privacy policy, and shared with us so we can host your stay.
 - Basic technical data: like most websites, our hosting and chat providers may record your IP address, browser type and pages visited, and may use cookies, to keep the site and chat working.
+- Website statistics: we use Google Analytics, which uses cookies to count visits and see which pages and buttons (such as Call, WhatsApp and Book) are used. This helps us improve the site. You can block these cookies in your browser settings.
 
 ## How we use your information
 - To answer your enquiries and confirm bookings.
@@ -432,7 +433,7 @@ This website is run by TrueLife Homestays Private Limited ("TrueLife Stays", "we
 We do not sell your personal information.
 
 ## Sharing
-We share information only with service providers who help us run our business (such as Stayflexi for bookings, Zoho for customer communication, and WhatsApp), and with government authorities where the law requires it (for example, guest registration).
+We share information only with service providers who help us run our business (such as Stayflexi for bookings, Zoho for customer communication, WhatsApp, and Google Analytics for website statistics), and with government authorities where the law requires it (for example, guest registration).
 
 ## How long we keep it
 We keep enquiry and booking records for as long as needed for the purposes above and to meet legal, tax and accounting requirements.
