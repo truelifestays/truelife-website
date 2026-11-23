@@ -199,3 +199,7 @@ nav a:hover{color:var(--pink)}
 .legalpage{max-width:760px}
 .legalpage ul{padding-left:20px}
 .legalpage li{margin-bottom:6px}
+.rules{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 10px}
+.rules li{background:var(--bg2);border-radius:12px;padding:12px 14px;font-size:.92rem}
+.rules strong{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+@media(max-width:560px){.rules{grid-template-columns:1fr}}

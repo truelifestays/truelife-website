@@ -17,16 +17,16 @@ GROUP_BE ="https://bookingengine.stayflexi.com/group-be/?groupId=20002"
 PROPERTIES = [
     dict(slug="nexus-suites", name="TrueLife Nexus Suites", city="Tirupati", area="Avilala, Tirupati",
          kind="Hotel suites", badge="Breakfast included", hid=35844, img="nexus", n=8, card=2,
-         short="28 AC hotel rooms with free buffet breakfast, 24-hour front desk and 24-hour check-in.",
+         short="28 AC hotel rooms with free buffet breakfast and a 24-hour front desk.",
          facts=["28 rooms: Executive and Superior", "Up to 3 guests per room", "Free buffet breakfast, 8–10 AM",
-                "80 Mbps WiFi", "AC, lift and parking", "24-hour front desk · 24-hour check-in"],
-         body="A modern hotel in Avilala with Executive and Superior rooms. Breakfast is free for every room — a buffet from 8 to 10 AM, served by a partner restaurant (there is no in-house restaurant). Check in at any hour: your stay runs 24 hours from check-in.",
+                "80 Mbps WiFi", "AC, lift and parking", "24-hour front desk"],
+         body="A modern hotel in Avilala with Executive and Superior rooms. Breakfast is free for every room — a buffet from 8 to 10 AM, served by a partner restaurant (there is no in-house restaurant).",
          addr="98 Tirumala Nagar Road No. 1, Avilala, Tirupati"),
     dict(slug="presidential-suites", name="TrueLife Presidential Suites", city="Tirupati", area="Near Taj Hotel, Tirupati",
          kind="3BHK AC apartments", badge="Airbnb 4.91 · 337 reviews", hid=32487, img="presidential", n=8, card=2,
          short="Ten 3BHK apartments — three king bedrooms with attached baths, a large hall and a kitchen.",
          facts=["3 bedrooms, each with a king bed and attached bath", "Up to 10 guests · 2400 sq ft", "Hall, kitchen and balcony",
-                "Lift and onsite caretaker", "WiFi and Smart TV", "Check-in 11 AM · check-out 10 AM"],
+                "Lift and onsite caretaker", "WiFi and Smart TV"],
          body="Ten spacious 3BHK apartments built for families and pilgrim groups. Each bedroom has a king bed and its own bathroom, and the hall sleeps extra guests on floor beds. Cook light meals in the kitchen; coffee, tea and milk are provided.",
          addr="Sanjeevani Nagar, EVM Road, 1st Cross, Thanapalli Cross, Tirupati"),
     dict(slug="majestic-suites", name="TrueLife Majestic Suites", city="Tirupati", area="Padmavathi Puram, Tirupati",
@@ -275,7 +275,7 @@ def index():
 </section>
 <section class="stats wrap">
   <div><strong>15+</strong><span>years hosting</span></div>
-  <div><strong>9.5</strong><span>guest rating</span></div>
+  <div><strong>9.5</strong><span>on Booking.com</span></div>
   <div><strong>2 lakh+</strong><span>happy guests</span></div>
   <div><strong>10+</strong><span>properties</span></div>
 </section>
@@ -344,6 +344,9 @@ def prop_page(p):
         <p class="lead">{e(p['body'])}</p>
         <h2 class="h3">At a glance</h2>
         <ul class="facts">{facts}</ul>
+        <h2 class="h3">Good to know</h2>
+        <ul class="rules"><li><strong>Check-in</strong> 11:00 AM</li><li><strong>Check-out</strong> 10:00 AM</li><li><strong>ID</strong> Valid government photo ID for every adult guest</li></ul>
+        <p class="small">Need an early check-in or late check-out? Call or WhatsApp us and we will try to arrange it.</p>
         <p class="muted">{e(p['addr'])}</p>
       </div>
       <aside class="book">
