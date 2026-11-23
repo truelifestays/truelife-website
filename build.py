@@ -12,6 +12,7 @@ WA = "919174179999"
 EMAIL = "info@truelifestays.com"
 BE = "https://bookingengine.stayflexi.com/?hotel_id="
 SALESIQ_WC = "siq9c77faabc85d3493cd2fa83118f4a0588b4c38db5779a35acb386da5155073b37f7a8da603fc4b583b277d4fba0278f7"
+GOOGLE_TAG = "GTM-WB5XR5C3"  # Google Analytics (admin@truelifehomestays.com)
 GROUP_BE ="https://bookingengine.stayflexi.com/group-be/?groupId=20002"
 
 PROPERTIES = [
@@ -103,6 +104,12 @@ def head(title, desc, path, depth):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id={GOOGLE_TAG}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -162,6 +169,12 @@ def foot(depth):
 </footer>
 <a class="wa-float" href="https://wa.me/{WA}" aria-label="Chat on WhatsApp">WhatsApp us</a>
 <nav class="mbar" aria-label="Quick actions"><a href="tel:{TEL1}">Call</a><a href="https://wa.me/{WA}">WhatsApp</a><a class="mb-book" href="{GROUP_BE}">Book</a></nav>
+<script>
+// Count Call / WhatsApp / Booking / Directions clicks as leads in Google Analytics
+document.addEventListener('click',function(e){{var a=e.target.closest('a');if(!a||!window.gtag)return;var h=a.href||'',t=null;
+if(h.indexOf('tel:')===0)t='call';else if(h.indexOf('wa.me')>-1)t='whatsapp';else if(h.indexOf('stayflexi.com')>-1)t='booking';else if(h.indexOf('google.com/maps')>-1)t='directions';
+if(t)gtag('event',t==='directions'?'get_directions':'generate_lead',{{method:t,page:location.pathname,link_text:(a.textContent||'').trim().slice(0,60)}});}});
+</script>
 <!-- Zoho SalesIQ chat (same widget as the previous Lovable site) -->
 <script>window.$zoho=window.$zoho || {{}};$zoho.salesiq=$zoho.salesiq||{{ready:function(){{}}}}</script>
 <script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc={SALESIQ_WC}" defer></script>

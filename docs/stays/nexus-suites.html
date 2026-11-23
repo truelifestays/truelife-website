@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WB5XR5C3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrueLife Nexus Suites — Hotel suites in Avilala, Tirupati</title>
 <meta name="description" content="TrueLife Nexus Suites: 28 AC hotel rooms with free buffet breakfast and a 24-hour front desk. Book direct with TrueLife Stays.">
@@ -97,6 +103,12 @@ document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='
 </footer>
 <a class="wa-float" href="https://wa.me/919174179999" aria-label="Chat on WhatsApp">WhatsApp us</a>
 <nav class="mbar" aria-label="Quick actions"><a href="tel:+919174179999">Call</a><a href="https://wa.me/919174179999">WhatsApp</a><a class="mb-book" href="https://bookingengine.stayflexi.com/group-be/?groupId=20002">Book</a></nav>
+<script>
+// Count Call / WhatsApp / Booking / Directions clicks as leads in Google Analytics
+document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.gtag)return;var h=a.href||'',t=null;
+if(h.indexOf('tel:')===0)t='call';else if(h.indexOf('wa.me')>-1)t='whatsapp';else if(h.indexOf('stayflexi.com')>-1)t='booking';else if(h.indexOf('google.com/maps')>-1)t='directions';
+if(t)gtag('event',t==='directions'?'get_directions':'generate_lead',{method:t,page:location.pathname,link_text:(a.textContent||'').trim().slice(0,60)});});
+</script>
 <!-- Zoho SalesIQ chat (same widget as the previous Lovable site) -->
 <script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script>
 <script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siq9c77faabc85d3493cd2fa83118f4a0588b4c38db5779a35acb386da5155073b37f7a8da603fc4b583b277d4fba0278f7" defer></script>
