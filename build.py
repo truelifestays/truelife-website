@@ -13,67 +13,69 @@ EMAIL = "info@truelifestays.com"
 BE = "https://bookingengine.stayflexi.com/?hotel_id="
 SALESIQ_WC = "siq9c77faabc85d3493cd2fa83118f4a0588b4c38db5779a35acb386da5155073b37f7a8da603fc4b583b277d4fba0278f7"
 GOOGLE_TAG = "GTM-WB5XR5C3"  # Google Analytics (admin@truelifehomestays.com)
+# "Starting at" prices: lowest Stayflexi nightly rate (before taxes) over the next 30 days, checked 22 Nov 2026.
+PRICES_CHECKED = "22 Nov 2026"
 GROUP_BE ="https://bookingengine.stayflexi.com/group-be/?groupId=20002"
 
 PROPERTIES = [
     dict(slug="nexus-suites", name="TrueLife Nexus Suites", city="Tirupati", area="Avilala, Tirupati",
-         kind="Hotel suites", badge="Breakfast included", hid=35844, img="nexus", n=8, card=2,
+         kind="Hotel suites", badge="Breakfast included", hid=35844, img="nexus", from_price=2900, n=8, card=2,
          short="28 AC hotel rooms with free buffet breakfast and a 24-hour front desk.",
          facts=["28 rooms: Executive and Superior", "Up to 3 guests per room", "Free buffet breakfast, 8–10 AM",
                 "80 Mbps WiFi", "AC, lift and parking", "24-hour front desk"],
          body="A modern hotel in Avilala with Executive and Superior rooms. Breakfast is free for every room — a buffet from 8 to 10 AM, served by a partner restaurant (there is no in-house restaurant).",
          addr="98 Tirumala Nagar Road No. 1, Avilala, Tirupati"),
     dict(slug="presidential-suites", name="TrueLife Presidential Suites", city="Tirupati", area="Near Taj Hotel, Tirupati",
-         kind="3BHK AC apartments", badge="Airbnb 4.91 · 337 reviews", hid=32487, img="presidential", n=8, card=2,
+         kind="3BHK AC apartments", badge="Airbnb 4.91 · 337 reviews", hid=32487, img="presidential", from_price=4275, n=8, card=2,
          short="Ten 3BHK apartments — three king bedrooms with attached baths, a large hall and a kitchen.",
          facts=["3 bedrooms, each with a king bed and attached bath", "Up to 10 guests · 2400 sq ft", "Hall, kitchen and balcony",
                 "Lift and onsite caretaker", "WiFi and Smart TV"],
          body="Ten spacious 3BHK apartments built for families and pilgrim groups. Each bedroom has a king bed and its own bathroom, and the hall sleeps extra guests on floor beds. Cook light meals in the kitchen; coffee, tea and milk are provided.",
          addr="Sanjeevani Nagar, EVM Road, 1st Cross, Thanapalli Cross, Tirupati"),
     dict(slug="majestic-suites", name="TrueLife Majestic Suites", city="Tirupati", area="Padmavathi Puram, Tirupati",
-         kind="3BHK AC apartments", badge="Booking.com 9.5 · Traveller Award 2025", hid=26929, img="majestic", n=8, card=1,
+         kind="3BHK AC apartments", badge="Booking.com 9.5 · Traveller Award 2025", hid=26929, img="majestic", from_price=3975, n=8, card=1,
          short="Large 3BHK apartments 0.1 km from the Alipiri flyover, on the way to the temple.",
          facts=["3 bedrooms · up to 10 guests", "2450 sq ft with a large hall", "0.1 km from Alipiri flyover",
                 "Modular kitchen", "WiFi, Smart TV, 250+ channels", "Parking"],
          body="Our signature 3BHK apartments, right by the Alipiri flyover on the road to Tirumala, with pure-veg restaurants nearby.",
          addr="8-75, Sai Nivas, 5th Cross Road, Padmavathi Puram, Tirupati"),
     dict(slug="summit-suites", name="TrueLife Summit Suites", city="Tirupati", area="Near Taj Hotel, Tirupati",
-         kind="2BHK AC apartments", badge="Airbnb 4.88 · 380 reviews", hid=33441, img="summit", n=8, card=2,
+         kind="2BHK AC apartments", badge="Airbnb 4.88 · 380 reviews", hid=33441, img="summit", from_price=3475, n=8, card=2,
          short="Premium 2BHK apartments for up to 8 guests, with a modular kitchen and RO water.",
          facts=["2 bedrooms · up to 8 guests", "1800 sq ft", "Modular kitchen, microwave, RO water",
                 "WiFi, 55\" Smart TV, 250 channels", "Near PS4 and A2B veg restaurants", "Parking"],
          body="Premium 2BHK apartments in Sanjeevani Nagar, close to the Taj Hotel and popular pure-veg restaurants.",
          addr="Sanjeevani Nagar, 91, EVM Road, 2nd Cross, Thanapalli Cross, Tirupati"),
     dict(slug="comfort-inn", name="TrueLife Comfort Inn", city="Tirupati", area="Padmavathi Puram, Tirupati",
-         kind="2BHK AC apartments", badge="Booking.com 9.2 · Traveller Award 2026", hid=24125, img="comfort", n=8, card=1,
+         kind="2BHK AC apartments", badge="Booking.com 9.2 · Traveller Award 2026", hid=24125, img="comfort", from_price=3100, n=8, card=1,
          short="2BHK family apartments near PS4 restaurant, with a direct flyover to Alipiri.",
          facts=["2 bedrooms · up to 6 guests", "1600 sq ft", "Kitchen and dining", "Free coffee and tea",
                 "WiFi and Smart TV", "Parking"],
          body="Fully furnished 2BHK family apartments near PS4 pure-veg restaurant, convenient for the railway station, bus stand and the flyover to Alipiri.",
          addr="8-153, 1st Cross Road, Motor Workers Colony, Padmavathi Puram, Tirupati"),
     dict(slug="chinmai-nivas", name="TrueLife Chinmai Nivas", city="Tirupati", area="KSR Nagar, Tirupati",
-         kind="2BHK AC apartments", badge="Tirumala mountain view", hid=24116, img="chinmai", n=8, card=2,
+         kind="2BHK AC apartments", badge="Tirumala mountain view", hid=24116, img="chinmai", from_price=2875, n=8, card=2,
          short="Modern 2BHK homes for families with views of the Tirumala hills.",
          facts=["2 bedrooms · up to 10 guests", "2400 sq ft", "Hall, AC bedrooms, modular kitchen",
                 "WiFi, Android TV, 250 channels", "Many restaurants nearby", "Parking"],
          body="Modern 2BHK homes for families, with views of the Tirumala hills and plenty of restaurants nearby.",
          addr="30 Road No. 2, KSR Nagar, Tirupati"),
     dict(slug="bhavya-manor", name="TrueLife Bhavya Manor", city="Tirupati", area="Tirupati",
-         kind="2BHK homes with garden", badge="Panoramic hill view", hid=24767, img="bhavya", n=8, card=2,
+         kind="2BHK homes with garden", badge="Panoramic hill view", hid=24767, img="bhavya", from_price=3511, n=8, card=2,
          short="2500 sq ft homes with a garden and panoramic views of the Tirumala hills.",
          facts=["2 bedrooms · up to 10 guests", "2500 sq ft with garden", "Large hall, AC bedrooms, kitchen",
                 "WiFi and Android TV", "Peaceful location", "Parking"],
          body="Spacious homes with a garden and a panoramic view of the Tirumala hills, in a quiet neighbourhood.",
          addr="Road Number 2, Tirupati"),
     dict(slug="grand-royale", name="TrueLife Grand Royale", city="Tirupati", area="Near Railway Station, Tirupati",
-         kind="2BHK AC apartments", badge="Booking.com 9.3 · Traveller Award 2025", hid=20002, img="grandroyale", n=8, card=2,
+         kind="2BHK AC apartments", badge="Booking.com 9.3 · Traveller Award 2025", hid=20002, img="grandroyale", from_price=3602, n=8, card=2,
          short="Large 2BHK apartments 0.6 km from Tirupati railway station.",
          facts=["2 bedrooms · up to 8 guests", "2000 sq ft", "Modular kitchen",
                 "Morning coffee, tea and milk", "WiFi and Smart TV", "Parking"],
          body="Large 2BHK apartments in Royal Nagar, a short walk from the railway station and on the way to the temple.",
          addr="23-10-78/A, 5th Lane, Royal Nagar, Tirupati"),
     dict(slug="avi-residences", name="TrueLife Avi Residences", city="Bengaluru", area="Whitefield, Bengaluru",
-         kind="Premium 1BHK apartments", badge="Near Kadugodi Metro", hid=30469, img="avi", n=8, card=3,
+         kind="Premium 1BHK apartments", badge="Near Kadugodi Metro", hid=30469, img="avi", from_price=1900, n=8, card=3,
          short="Premium 1BHK apartments in Whitefield, near Kadugodi Metro and ITPL.",
          facts=["1 bedroom · up to 4 guests", "Kitchen", "Fast WiFi and Smart TV", "Power backup",
                 "Near Kadugodi Metro and ITPL", "Road parking"],
@@ -183,6 +185,15 @@ if(t)gtag('event',t==='directions'?'get_directions':'generate_lead',{{method:t,p
 """
 
 
+def inr(n):
+    s = str(int(round(n)))
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        head = ",".join([head[max(0, i-2):i] for i in range(len(head), 0, -2)][::-1])
+        s = head + "," + tail
+    return "₹" + s
+
+
 def slides(p, r):
     order = [p['card']] + [i for i in range(1, 9) if i != p['card']][:3]
     caps = PICKS[p['img']]
@@ -196,6 +207,7 @@ def card(p, r=""):
     <p class="eyebrow">{e(p['kind'])} · {e(p['area'])}</p>
     <h3><a href="{r}stays/{p['slug']}.html">{e(p['name'].replace('TrueLife ', ''))}</a></h3>
     <p>{e(p['short'])}</p>
+    <p class="price">Starting at <strong>{inr(p['from_price'])}</strong> <span>/ night + taxes</span></p>
     <div class="cact"><a class="btn btn-dark" href="{BE}{p['hid']}">Check prices &amp; book</a><a class="link" href="{maps(p)}">Directions</a><a class="link" href="{r}stays/{p['slug']}.html">Details →</a></div>
   </div>
 </article>"""
@@ -365,7 +377,9 @@ def prop_page(p):
       <aside class="book">
         <span class="badge static">{e(p['badge'])}</span>
         <h3>Book {e(p['name'].replace('TrueLife ', ''))}</h3>
-        <p>Live prices and availability. Arriving today without a booking? Call or WhatsApp and we will confirm a room in minutes.</p>
+        <p class="price big">Starting at <strong>{inr(p['from_price'])}</strong> <span>/ night + taxes</span></p>
+        <p class="small">Prices change with dates and festivals. See the exact price on the booking page.</p>
+        <p>Arriving today without a booking? Call or WhatsApp and we will confirm a room in minutes.</p>
         <a class="btn btn-pink wide" href="{BE}{p['hid']}">Check prices &amp; book</a>
         <a class="btn btn-ghost-dark wide" href="tel:{TEL1}">Call now · {PHONE1}</a>
         <a class="btn btn-ghost-dark wide" href="{maps(p)}">Get directions</a>
